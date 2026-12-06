@@ -1,0 +1,10 @@
+[
+  {"id":"deghest-centru","name":"Deghest Centru","address":"str. Mitropolit Bănulescu-Bodoni, 43","phone":"+373 (22) 22-67-95","url":"https://deghest.md/curscentru"},
+  {"id":"deghest-riscani","name":"Deghest Râșcani","address":"str. Tudor Vladimirescu, 1A","phone":"+373 (22) 83-83-85","url":"https://deghest.md/cursriscani"},
+  {"id":"deghest-botanica","name":"Deghest Botanica","address":"Bd. Decebal, 99E","phone":"+373 (22) 83-84-83","url":"https://deghest.md/cursbotanica"},
+  {"id":"deghest-buiucani","name":"Deghest Buiucani","address":"Piața Dmitrie Cantemir, 1","phone":"+373 (22) 83-83-90","url":"https://deghest.md/cursbuiucani"},
+  {"id":"armetis-varlaam","name":"Armetis-Grup (Mitropolit Varlaam)","address":"str. Mitropolit Varlaam, 63","phone":"+373 22 54 70 63","url":"https://www.armetis.md/en/","enabled":false,"note":"Нужен отдельный парсер: на странице таблицы по всем филиалам"},
+  {"id":"armetis-uzinelor","name":"Armetis-Grup (Uzinelor)","address":"str. Uzinelor, 6/A","phone":"+373 22 54 70 63","url":"https://www.armetis.md/en/","enabled":false},
+  {"id":"armetis-ismail","name":"Armetis-Grup (Ismail)","address":"str. Ismail, 86","phone":"+373 22 54 70 63","url":"https://www.armetis.md/en/","enabled":false},
+  {"id":"moneybreeze","name":"Money Breeze","address":"bd. Ștefan cel Mare și Sfânt, 136","phone":"+373 76556601","url":"https://moneybreeze.md/","enabled":false,"note":"Сайт на JavaScript: найти XHR/API или запросить у компании"}
+]

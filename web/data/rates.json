@@ -1,0 +1,5 @@
+{"generated_at":"2026-12-06T00:00:00Z","branches":[
+{"id":"deghest-centru","name":"Deghest Centru","address":"str. Mitropolit Bănulescu-Bodoni, 43","phone":"+373 (22) 22-67-95","hours":"","url":"https://deghest.md/curscentru","lat":47.0225,"lon":28.8335,"rates":{"EUR":[20.02,20.21],"USD":[18.45,18.64],"RUB":[0.2,0.21],"RON":[3.72,3.78],"UAH":[0.38,0.42]},"source_date":"2026-12-05","fetched_at":null,"status":"ok"},
+{"id":"deghest-riscani","name":"Deghest Râșcani","address":"str. Tudor Vladimirescu, 1A","phone":"+373 (22) 83-83-85","hours":"","url":"https://deghest.md/cursriscani","lat":47.0455,"lon":28.8555,"rates":{"EUR":[20.02,20.21],"USD":[18.45,18.64],"RUB":[0.2,0.21],"RON":[3.72,3.78],"UAH":[0.38,0.42]},"source_date":"2026-12-05","fetched_at":null,"status":"ok"},
+{"id":"deghest-botanica","name":"Deghest Botanica","address":"Bd. Decebal, 99E","phone":"+373 (22) 83-84-83","hours":"","url":"https://deghest.md/cursbotanica","lat":46.9955,"lon":28.887,"rates":{"EUR":[20.02,20.21],"USD":[18.45,18.64],"RUB":[0.2,0.21],"RON":[3.72,3.78],"UAH":[0.38,0.42]},"source_date":"2026-12-05","fetched_at":null,"status":"ok"}
+]}
