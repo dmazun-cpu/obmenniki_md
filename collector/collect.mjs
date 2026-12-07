@@ -2,6 +2,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import * as cheerio from 'cheerio';
 
+console.log('collector v3 (tilda fix)');
 const UA = 'ObmennikiMD/0.1 (personal project; see README)';
 const OUT = 'web/data/rates.json', GEO = 'collector/geocache.json';
 const CODE = /\b(EUR|USD|RON|UAH|RUB|GBP|CHF)\b/;
@@ -32,6 +33,7 @@ function parse(html) {
   const $ = cheerio.load(html), rates = {};
   // Карточки Tilda (Deghest): заголовок «EUR / Euro», в описании «20.02 | 20.21» (покупка | продажа)
   $('.t-card__title').each((_, el) => {
+    $(el).find('br').replaceWith(' '); // «EUR<br>Euro» иначе склеивается в «EUREuro»
     const code = $(el).text().toUpperCase().match(CODE)?.[1];
     const box = $(el).closest('.t490__wrappercenter'), scope = box.length ? box : $(el).parent();
     const m = scope.find('.t-card__descr').text().replace(/\s+/g, ' ').match(/(\d+[.,]\d+)\s*\|\s*(\d+[.,]\d+)/);
@@ -82,8 +84,12 @@ for (const s of sources) {
       if (!(await allowed(s.url))) throw new Error('запрещено в robots.txt');
       const res = await fetch(s.url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const { rates, date } = parse(await res.text());
-      if (!Object.keys(rates).length) throw new Error('курсы не найдены на странице');
+      const html = await res.text();
+      const { rates, date } = parse(html);
+      if (!Object.keys(rates).length) {
+        const $ = cheerio.load(html);
+        throw new Error(`курсы не найдены (адрес: ${res.url}; ${html.length} байт; заголовок: "${$('title').text().trim().slice(0, 60)}"; карточек Tilda: ${$('.t-card__title').length}; текст: "${$('body').text().replace(/\s+/g, ' ').trim().slice(0, 150)}")`);
+      }
       Object.assign(b, { rates, source_date: date || now.slice(0, 10), fetched_at: now, status: 'ok' }); ok++;
     } catch (e) {
       console.error(`${s.id}: ${e.message}`);
