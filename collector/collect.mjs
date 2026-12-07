@@ -2,6 +2,7 @@
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import * as cheerio from 'cheerio';
 
+console.log('collector v2 (tilda + diagnostics)');
 const UA = 'ObmennikiMD/0.1 (personal project; see README)';
 const OUT = 'web/data/rates.json', GEO = 'collector/geocache.json';
 const CODE = /\b(EUR|USD|RON|UAH|RUB|GBP|CHF)\b/;
@@ -82,8 +83,12 @@ for (const s of sources) {
       if (!(await allowed(s.url))) throw new Error('запрещено в robots.txt');
       const res = await fetch(s.url, { headers: { 'user-agent': UA }, signal: AbortSignal.timeout(20000) });
       if (!res.ok) throw new Error('HTTP ' + res.status);
-      const { rates, date } = parse(await res.text());
-      if (!Object.keys(rates).length) throw new Error('курсы не найдены на странице');
+      const html = await res.text();
+      const { rates, date } = parse(html);
+      if (!Object.keys(rates).length) {
+        const $ = cheerio.load(html);
+        throw new Error(`курсы не найдены (адрес: ${res.url}; ${html.length} байт; заголовок: "${$('title').text().trim().slice(0, 60)}"; карточек Tilda: ${$('.t-card__title').length}; текст: "${$('body').text().replace(/\s+/g, ' ').trim().slice(0, 150)}")`);
+      }
       Object.assign(b, { rates, source_date: date || now.slice(0, 10), fetched_at: now, status: 'ok' }); ok++;
     } catch (e) {
       console.error(`${s.id}: ${e.message}`);
