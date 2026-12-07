@@ -1,1 +1,30 @@
-{}
+{
+ "str. Mitropolit Bănulescu-Bodoni, 43, Chișinău, Moldova": {
+  "lat": 47.0264899,
+  "lon": 28.8319626
+ },
+ "str. Tudor Vladimirescu, 1A, Chișinău, Moldova": {
+  "lat": 47.026051,
+  "lon": 28.8651524
+ },
+ "Bd. Decebal, 99E, Chișinău, Moldova": {
+  "lat": 46.991119,
+  "lon": 28.8603524
+ },
+ "str. Mitropolit Varlaam, 63, Chișinău, Moldova": {
+  "lat": 47.0207109,
+  "lon": 28.8420494
+ },
+ "str. Uzinelor, 6/A, Chișinău, Moldova": {
+  "lat": 47.0147901,
+  "lon": 28.8732825
+ },
+ "str. Ismail, 86, Chișinău, Moldova": {
+  "lat": 47.0169618,
+  "lon": 28.8486694
+ },
+ "bd. Ștefan cel Mare și Sfânt, 136, Chișinău, Moldova": {
+  "lat": 47.0237891,
+  "lon": 28.8344196
+ }
+}
