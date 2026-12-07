@@ -30,6 +30,17 @@ async function allowed(url) {
 // Универсальный разбор: строка таблицы с кодом валюты и двумя числами (покупка, продажа)
 function parse(html) {
   const $ = cheerio.load(html), rates = {};
+  // Карточки Tilda (Deghest): заголовок «EUR / Euro», в описании «20.02 | 20.21» (покупка | продажа)
+  $('.t-card__title').each((_, el) => {
+    const code = $(el).text().toUpperCase().match(CODE)?.[1];
+    const box = $(el).closest('.t490__wrappercenter'), scope = box.length ? box : $(el).parent();
+    const m = scope.find('.t-card__descr').text().replace(/\s+/g, ' ').match(/(\d+[.,]\d+)\s*\|\s*(\d+[.,]\d+)/);
+    if (code && m && !rates[code]) {
+      const buy = num(m[1]), sell = num(m[2]);
+      if (buy <= sell) rates[code] = [buy, sell];
+    }
+  });
+  // Запасной вариант: строки обычных таблиц
   $('tr').each((_, tr) => {
     const cells = $(tr).find('th,td').map((_, c) => $(c).text().trim().replace(/\s+/g, ' ')).get();
     const code = cells.map(c => c.toUpperCase().match(CODE)).find(Boolean)?.[1];
@@ -73,7 +84,7 @@ for (const s of sources) {
       if (!res.ok) throw new Error('HTTP ' + res.status);
       const { rates, date } = parse(await res.text());
       if (!Object.keys(rates).length) throw new Error('курсы не найдены на странице');
-      Object.assign(b, { rates, source_date: date, fetched_at: now, status: 'ok' }); ok++;
+      Object.assign(b, { rates, source_date: date || now.slice(0, 10), fetched_at: now, status: 'ok' }); ok++;
     } catch (e) {
       console.error(`${s.id}: ${e.message}`);
       Object.assign(b, { rates: p.rates || {}, source_date: p.source_date || null, fetched_at: p.fetched_at || null, status: 'error', error: e.message });
